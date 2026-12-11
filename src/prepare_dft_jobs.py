@@ -116,7 +116,7 @@ def root_path(value: Path) -> Path:
 def prepare(row: pd.Series, output_root: Path) -> dict:
     formula = str(row["formula"])
     idx = int(row["prototype_index"])
-    source = root_path(Path(str(row["poscar"])))
+    source = root_path(Path(str(row["poscar"]).replace("\\", "/")))
     if not source.exists():
         raise FileNotFoundError(f"POSCAR not found: {source}")
 

@@ -1,0 +1,17 @@
+{
+  "formula": "K3CsTe2",
+  "shortlist_rank": 1,
+  "prototype_index": 2,
+  "prototype_source_jid": "JVASP-117348",
+  "prototype_source_formula": "Rb2UTe3",
+  "prototype": "A3B2C",
+  "lattice_scale": 1.126760563380282,
+  "validation_status": "valid",
+  "validation_warnings": "none",
+  "kpoint_mesh_gamma": [
+    3,
+    3,
+    3
+  ],
+  "scientific_status": "prototype-transferred initial structure; not relaxed or stability-validated"
+}

@@ -418,7 +418,7 @@ def make_input(
 
     idx = int(row["prototype_index"])
 
-    source = root(Path(str(row["poscar"])))
+    source = root(Path(str(row["poscar"]).replace("\\", "/")))
 
     if not source.exists():
         raise FileNotFoundError(

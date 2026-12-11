@@ -1,0 +1,4 @@
+formula,prototype_index,validation_status,prototype_source_jid,prototype_source_formula,lattice_scale,kpoints,job_directory,poscar,incar_template,kpoints_template,warnings
+K3CsTe2,1,valid,JVASP-40566,Rb2TlAu3,1.1267605633802815,4 3 2,results/dft_jobs/K3CsTe2/prototype_1,results/dft_jobs/K3CsTe2/prototype_1/POSCAR,results/dft_jobs/K3CsTe2/prototype_1/INCAR.template,results/dft_jobs/K3CsTe2/prototype_1/KPOINTS.template,none
+K3CsTe2,2,valid,JVASP-117348,Rb2UTe3,1.126760563380282,3 3 3,results/dft_jobs/K3CsTe2/prototype_2,results/dft_jobs/K3CsTe2/prototype_2/POSCAR,results/dft_jobs/K3CsTe2/prototype_2/INCAR.template,results/dft_jobs/K3CsTe2/prototype_2/KPOINTS.template,none
+K3CsTe2,3,valid,JVASP-107056,K3I2Br,1.1374407582938388,5 5 2,results/dft_jobs/K3CsTe2/prototype_3,results/dft_jobs/K3CsTe2/prototype_3/POSCAR,results/dft_jobs/K3CsTe2/prototype_3/INCAR.template,results/dft_jobs/K3CsTe2/prototype_3/KPOINTS.template,none

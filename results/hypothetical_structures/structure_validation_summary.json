@@ -1,0 +1,14 @@
+{
+  "input_manifest": "results/hypothetical_structures/structure_generation_manifest.csv",
+  "validated_structures": 3,
+  "valid": 3,
+  "valid_with_warnings": 0,
+  "invalid": 0,
+  "composition_matches": 3,
+  "poscar_readable": 3,
+  "cif_nonempty": 3,
+  "minimum_distance_warning_threshold_A": 1.2,
+  "large_lattice_scale_warning_threshold": 1.25,
+  "interpretation": "Structural sanity checks only. Passing validation does not establish thermodynamic stability, dynamical stability, synthesizability, or a ground-state structure.",
+  "validation_file": "results/hypothetical_structures/structure_validation.csv"
+}

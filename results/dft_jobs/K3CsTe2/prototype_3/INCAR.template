@@ -1,0 +1,19 @@
+SYSTEM = K3CsTe2 prototype 3
+ENCUT = 520
+PREC = Accurate
+EDIFF = 1E-6
+EDIFFG = -0.02
+IBRION = 2
+ISIF = 3
+NSW = 200
+ISMEAR = 0
+SIGMA = 0.05
+LREAL = Auto
+LASPH = .TRUE.
+ADDGRID = .TRUE.
+LWAVE = .FALSE.
+LCHARG = .FALSE.
+
+# Starting-point relaxation template only.
+# Verify ENCUT, POTCAR compatibility, magnetic settings, and dispersion
+# treatment against the final production methodology.

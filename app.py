@@ -552,7 +552,7 @@ with tab2:
 
                 st.dataframe(
                     filtered[available].head(100),
-                    use_container_width=True,
+                    width="stretch",
                     hide_index=True,
                 )
 
@@ -585,7 +585,7 @@ with tab2:
 
                     st.bar_chart(
                         chart_df,
-                        use_container_width=True,
+                        width="stretch",
                     )
 
                 # ------------------------------------------------
@@ -599,7 +599,7 @@ with tab2:
                     ).encode("utf-8"),
                     file_name="filtered_bandgap_candidates.csv",
                     mime="text/csv",
-                    use_container_width=True,
+                    width="stretch",
                 )
 
             else:
@@ -739,7 +739,7 @@ with tab3:
 
             st.bar_chart(
                 chart_df,
-                use_container_width=True,
+                width="stretch",
             )
 
             st.caption(
@@ -765,7 +765,7 @@ with tab3:
 
             st.image(
                 str(permutation_figure),
-                use_container_width=True,
+                width="stretch",
             )
 
         else:
@@ -824,7 +824,7 @@ with tab3:
 
             st.bar_chart(
                 shap_chart,
-                use_container_width=True,
+                width="stretch",
             )
 
             st.caption(
@@ -839,7 +839,7 @@ with tab3:
 
                 st.dataframe(
                     shap_plot.head(25),
-                    use_container_width=True,
+                    width="stretch",
                     hide_index=True,
                 )
 
@@ -989,7 +989,7 @@ with tab4:
 
     st.dataframe(
         comparison,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -1058,7 +1058,7 @@ with tab4:
 
     st.dataframe(
         random_comparison,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -1117,14 +1117,14 @@ with tab4:
                     structural_plot.set_index(
                         "feature"
                     )[[importance_column]],
-                    use_container_width=True,
+                    width="stretch",
                 )
 
             else:
 
                 st.dataframe(
                     structural_importance.head(20),
-                    use_container_width=True,
+                    width="stretch",
                     hide_index=True,
                 )
 
@@ -1132,7 +1132,7 @@ with tab4:
 
             st.dataframe(
                 structural_importance.head(20),
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
 
@@ -1194,7 +1194,7 @@ with tab5:
 
         st.dataframe(
             final_model_comparison,
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -1215,7 +1215,7 @@ with tab5:
 
             st.bar_chart(
                 mae_plot,
-                use_container_width=True,
+                width="stretch",
             )
 
         if {
@@ -1235,7 +1235,7 @@ with tab5:
 
             st.bar_chart(
                 r2_plot,
-                use_container_width=True,
+                width="stretch",
             )
 
     if not structural_model_comparison.empty:
@@ -1244,7 +1244,7 @@ with tab5:
 
         st.dataframe(
             structural_model_comparison,
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -1378,7 +1378,7 @@ with tab5:
 
             st.dataframe(
                 screening_table,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
 
@@ -1411,7 +1411,7 @@ with tab6:
 
         st.dataframe(
             advanced_model_comparison,
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -1432,7 +1432,7 @@ with tab6:
 
             st.bar_chart(
                 mae_plot,
-                use_container_width=True,
+                width="stretch",
             )
 
         if {
@@ -1452,7 +1452,7 @@ with tab6:
 
             st.bar_chart(
                 r2_plot,
-                use_container_width=True,
+                width="stretch",
             )
 
         st.caption(
@@ -1591,7 +1591,7 @@ with tab7:
 
                 st.dataframe(
                     display,
-                    use_container_width=True,
+                    width="stretch",
                     hide_index=True,
                 )
 
@@ -1607,7 +1607,7 @@ with tab7:
 
                 st.bar_chart(
                     chart_df,
-                    use_container_width=True,
+                    width="stretch",
                 )
 
                 st.download_button(
@@ -1615,7 +1615,7 @@ with tab7:
                     data=filtered.to_csv(index=False).encode("utf-8"),
                     file_name="hypothetical_material_candidates.csv",
                     mime="text/csv",
-                    use_container_width=True,
+                    width="stretch",
                 )
 
             else:
@@ -1704,7 +1704,7 @@ with tab8:
 
     st.dataframe(
         workflow,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -1750,7 +1750,7 @@ with tab8:
 
         st.dataframe(
             structure_validation,
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -1803,7 +1803,7 @@ with tab8:
 
             st.dataframe(
                 manifest_display[available],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
 
@@ -1811,7 +1811,7 @@ with tab8:
 
             st.dataframe(
                 manifest_display,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
 

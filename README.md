@@ -1,10 +1,10 @@
-Machine-Learning-Assisted Discovery of Quantum Materials
+# Machine-Learning-Assisted Discovery of Quantum Materials
 
 A research-oriented machine learning workflow for predicting DFT band gaps of materials from composition, periodic-table, and crystal-structure descriptors, followed by uncertainty analysis, error analysis, and candidate screening.
 
 The project uses the JARVIS-DFT 3D materials database and focuses on building a reproducible ML pipeline that can be used to investigate whether relatively simple material descriptors are sufficient to predict electronic properties and whether structure-aware information improves generalization to chemically unseen materials.
 
-Research Question
+## Research Question
 
 Can machine learning learn the relationship between material composition, periodic properties, and crystal structure and use this information to predict band gaps and prioritize candidate materials for further investigation?
 
@@ -14,7 +14,7 @@ Does adding crystal-structure information improve prediction when the model is e
 
 The second question motivates the chemical-system GroupKFold experiments in this project.
 
-Dataset
+## Dataset
 
 The project uses the JARVIS-DFT 3D dataset.
 
@@ -25,16 +25,18 @@ Target range: approximately 0–18 eV
 
 The dataset contains both zero-gap and non-zero-gap materials, making the regression problem highly imbalanced in terms of the target distribution.
 
-The enhanced descriptor dataset contains:
+The enhanced descriptor dataset (`data/enhanced_material_descriptors.csv`) contains:
 
 25 baseline descriptors
-10 structure-aware descriptors
 1 target variable
 
-for a total of 36 columns.
+for a total of 26 columns (93,902 rows).
 
-Feature Engineering
-Baseline descriptors
+Notebook 08 later joins 10 structure-aware descriptors from the JARVIS crystal structures, producing the 35-input structure-aware representation used in the structure-aware experiments.
+
+## Feature Engineering
+
+### Baseline descriptors
 
 The baseline model uses 25 descriptors describing composition and periodic properties:
 
@@ -58,17 +60,17 @@ mean_electron_affinity
 mean_s_valence
 mean_p_valence
 mean_d_valence
-mean_f_val_valence
+mean_f_valence
 mean_period
 mean_group
 crys
 spg_number
 
-Note: the implementation uses mean_f_valence as the feature name. The feature list in the source code is the authoritative version.
+Note: `src/preprocessing.py` (NUMERIC_FEATURES + CATEGORICAL_FEATURES) is the authoritative feature list.
 
 Categorical descriptors such as crystal system and space-group number are one-hot encoded during preprocessing.
 
-Structure-aware descriptors
+### Structure-aware descriptors
 
 Notebook 08 extends the baseline representation with 10 descriptors obtained directly from the JARVIS crystal structures:
 
@@ -92,13 +94,14 @@ The resulting structure-aware representation therefore contains:
 10 structural descriptors
 =
 35 input features
-Machine Learning Workflow
+
+## Machine Learning Workflow
 
 The project is organized as a sequence of increasingly rigorous experiments.
 
-01 — Initial ML model
+### 01 — Initial ML model
 
-notebooks/01_ml_quantum_materials.ipynb
+`notebooks/01_ml_quantum_materials.ipynb`
 
 Introduces the prediction problem and establishes initial regression baselines.
 
@@ -110,9 +113,9 @@ Random Forest regression
 
 The Random Forest substantially improves over the simple statistical baseline.
 
-02 — Materials-aware validation
+### 02 — Materials-aware validation
 
-notebooks/02_materials_aware_validation.ipynb
+`notebooks/02_materials_aware_validation.ipynb`
 
 Investigates whether ordinary random train/test splitting gives an overly optimistic estimate of performance.
 
@@ -120,9 +123,9 @@ Materials are grouped according to their chemical system, and GroupKFold is used
 
 This provides a more realistic estimate of generalization to chemically different materials.
 
-03 — Hyperparameter tuning
+### 03 — Hyperparameter tuning
 
-notebooks/03_hyperparameter_tuning.ipynb
+`notebooks/03_hyperparameter_tuning.ipynb`
 
 Performs controlled Random Forest hyperparameter experiments.
 
@@ -140,13 +143,15 @@ RandomForestRegressor(
 
 Final untouched random-test performance:
 
-Metric	Result
-MAE	0.2381 eV
-RMSE	0.5559 eV
-R²	0.8195
-04 — Candidate screening
+| Metric | Result |
+| --- | --- |
+| MAE | 0.2381 eV |
+| RMSE | 0.5559 eV |
+| R² | 0.8195 |
 
-notebooks/04_candidate_screening.ipynb
+### 04 — Candidate screening
+
+`notebooks/04_candidate_screening.ipynb`
 
 Uses the trained model to screen the full JARVIS dataset.
 
@@ -160,13 +165,13 @@ Random Forest tree-dispersion uncertainty proxy
 duplicate/reduced-formula handling
 chemical-diversity filtering
 
-Approximately 6,861 materials fall into the initial predicted 1–2 eV screening region.
+Notebook 04's train-split screening model places approximately 6,861 materials in the predicted 1–2 eV region. The shipped `results/all_material_predictions.csv`, produced by `src/generate_screening_predictions.py` with the final model refit on all labelled materials, contains 6,395 materials in the same region. Small differences between the two counts are expected because the models are trained on different data.
 
 Candidate screening is treated as prioritization, not proof of discovering previously unknown materials.
 
-05 — Model interpretation
+### 05 — Model interpretation
 
-notebooks/05_Interpretation.ipynb
+`notebooks/05_Interpretation.ipynb`
 
 Investigates which descriptors contribute most strongly to prediction.
 
@@ -183,9 +188,9 @@ periodic position
 
 These importance measures are interpreted as predictive associations, not causal physical relationships.
 
-06 — Trustworthy ML
+### 06 — Trustworthy ML
 
-notebooks/06_Trustworthy_ML.ipynb
+`notebooks/06_Trustworthy_ML.ipynb`
 
 Adds uncertainty and reliability analysis to the prediction workflow.
 
@@ -207,9 +212,9 @@ Interval width: 1.5698 eV
 
 The conformal interval provides a calibrated coverage assessment on the held-out test set under the assumptions of the split-conformal procedure.
 
-07 — Error analysis
+### 07 — Error analysis
 
-notebooks/07_Error_Analysis.ipynb
+`notebooks/07_Error_Analysis.ipynb`
 
 Performs detailed analysis of model errors rather than reporting only aggregate metrics.
 
@@ -232,9 +237,9 @@ R²   : 0.8195
 
 An important observation is that Random Forest prediction dispersion generally tracks error, but it is not itself a calibrated prediction interval.
 
-08 — Structure-Aware Generalization
+### 08 — Structure-Aware Generalization
 
-notebooks/08_Structural_Descriptors.ipynb
+`notebooks/08_Structural_Descriptors.ipynb`
 
 This experiment asks whether explicit crystal-structure information improves band-gap prediction.
 
@@ -249,23 +254,27 @@ Structure-aware
 
 Both representations use the same Random Forest architecture.
 
-Random split
-Model	MAE (eV)	RMSE (eV)	R²
-Baseline	0.2381	0.5559	0.8195
-Structure-aware	0.2467	0.5497	0.8235
+### Random split
+
+| Model | MAE (eV) | RMSE (eV) | R² |
+| --- | --- | --- | --- |
+| Baseline | 0.2381 | 0.5559 | 0.8195 |
+| Structure-aware | 0.2467 | 0.5497 | 0.8235 |
 
 The random split does not produce a uniform improvement: MAE becomes slightly worse, while RMSE and R² improve.
 
 Therefore, the random-split result alone is not sufficient to claim that structural descriptors improve generalization.
 
-Chemical-system GroupKFold
+### Chemical-system GroupKFold
 
 The more stringent experiment separates materials by chemical system so that chemically related systems are not simultaneously represented in training and validation.
 
-Results
-Model	MAE (eV)	RMSE (eV)	R²
-Baseline	0.3109 ± 0.0127	0.6773 ± 0.0425	0.7324 ± 0.0174
-Structure-aware	0.3044 ± 0.0108	0.6511 ± 0.0338	0.7524 ± 0.0170
+#### Results
+
+| Model | MAE (eV) | RMSE (eV) | R² |
+| --- | --- | --- | --- |
+| Baseline | 0.3109 ± 0.0127 | 0.6773 ± 0.0425 | 0.7324 ± 0.0174 |
+| Structure-aware | 0.3044 ± 0.0108 | 0.6511 ± 0.0338 | 0.7524 ± 0.0170 |
 
 Relative change from adding structural descriptors:
 
@@ -277,7 +286,7 @@ This provides evidence that the structure-aware representation can improve gener
 
 The improvement should be interpreted as predictive evidence, rather than proof that the individual structural descriptors are physically causal.
 
-Model Performance Summary
+## Model Performance Summary
 
 The current strongest random-split result is:
 
@@ -299,31 +308,31 @@ R²   = 0.7524 ± 0.0170
 
 This difference illustrates why materials-aware validation is important: random splits can contain chemically similar materials across training and test sets.
 
-Uncertainty and Reliability
+## Uncertainty and Reliability
 
 The project uses several complementary approaches rather than treating a single uncertainty measure as definitive.
 
-Random Forest uncertainty proxy
+### Random Forest uncertainty proxy
 
 The standard deviation of predictions from individual Random Forest trees is used as a practical uncertainty indicator.
 
 This is useful for identifying regions where the model behaves less consistently, but it is not a calibrated prediction interval.
 
-Split conformal prediction
+### Split conformal prediction
 
 Conformal prediction is used separately when calibrated interval coverage is required.
 
-Applicability domain
+### Applicability domain
 
 Nearest-neighbor distances in standardized descriptor space are used to investigate whether predictions occur near or far from the training distribution.
 
-Candidate Screening
+## Candidate Screening
 
 The final model is refitted on all labelled materials for large-scale screening.
 
 The screening pipeline generates:
 
-results/all_material_predictions.csv
+`results/all_material_predictions.csv`
 
 with predictions and uncertainty proxies for all 93,902 materials.
 
@@ -331,7 +340,7 @@ The screening workflow can identify materials whose predicted band gaps fall wit
 
 These candidates should be interpreted as computationally prioritized materials for further investigation, not experimentally validated discoveries.
 
-Project Structure
+## Project Structure
 Quantum-materials/
 │
 ├── notebooks/
@@ -342,16 +351,29 @@ Quantum-materials/
 │   ├── 05_Interpretation.ipynb
 │   ├── 06_Trustworthy_ML.ipynb
 │   ├── 07_Error_Analysis.ipynb
-│   └── 08_Structural_Descriptors.ipynb
+│   ├── 08_Structural_Descriptors.ipynb
+│   ├── 09_Final_Research_Results.ipynb
+│   └── 10_Advanced_Model_Optimization.ipynb
 │
 ├── src/
 │   ├── descriptors.py
 │   ├── preprocessing.py
 │   ├── models.py
-│   └── evaluation.py
+│   ├── evaluation.py
+│   ├── generate_screening_predictions.py
+│   ├── generate_hypothetical_candidates.py
+│   ├── build_hypothetical_shortlist.py
+│   ├── generate_hypothetical_structures.py
+│   ├── validate_hypothetical_structures.py
+│   ├── prepare_dft_jobs.py
+│   └── prepare_qe_jobs.py
 │
 ├── data/
 │   └── enhanced_material_descriptors.csv
+│
+├── docs/
+│   ├── DFT_PREPARATION.md
+│   └── QE_SETUP_WSL2.md
 │
 ├── results/
 │   ├── final_test_predictions.csv
@@ -361,33 +383,50 @@ Quantum-materials/
 │   ├── bandgap_screening_candidates.csv
 │   ├── uncertainty_aware_bandgap_candidates.csv
 │   ├── chemically_diverse_bandgap_candidates.csv
+│   ├── permutation_feature_importance.csv
 │   ├── shap_feature_importance.csv
 │   ├── advanced_permutation_importance.csv
 │   ├── advanced_trustworthiness_summary.json
-│   ├── error_analysis_summary.json
-│   └── structural_feature_importance.csv
+│   ├── tuned_groupkfold_results.csv
+│   ├── tuned_groupkfold_summary.json
+│   ├── hypothetical_shortlist_report.md
+│   ├── hypothetical_structures/
+│   ├── dft_jobs/
+│   └── qe_jobs/
 │
 ├── figures/
 │
 ├── app.py
+├── download_jarvis.py
+├── environment.yml
 ├── requirements.txt
+├── LICENSE
 └── README.md
-Streamlit Application
+
+Files such as `results/hypothetical_candidates.csv`, `results/hypothetical_shortlist.csv`, and other large CSV/JSON outputs are generated by the notebooks and scripts, are git-ignored (see `.gitignore` and `results/README.md`), and can be regenerated by re-running the pipeline.
+
+## Streamlit Application
 
 The project also contains an interactive Streamlit application:
 
-app.py
+`app.py`
 
 The application is intended to make the research workflow easier to explore, including model predictions, material descriptors, uncertainty information, and screening results.
 
 Run locally with:
 
 streamlit run app.py
-Reproducibility
+
+## Reproducibility
 
 Create the project environment and install the required packages:
 
 pip install -r requirements.txt
+
+Or, with conda (creates the `quantum-materials-ml` environment from `environment.yml`):
+
+conda env create -f environment.yml
+conda activate quantum-materials-ml
 
 The project uses:
 
@@ -404,7 +443,7 @@ JARVIS-Tools
 
 The main model uses fixed random seeds where appropriate to make the experiments reproducible.
 
-Important Scientific Limitations
+## Important Scientific Limitations
 
 This project is a computational materials-screening study, not an experimental validation study.
 
@@ -424,7 +463,8 @@ Candidate screening is prioritization
 A high or low predicted band gap does not establish experimental realizability or stability.
 Structural representation is limited
 The current structure-aware representation uses unit-cell-level descriptors and does not explicitly encode the complete atomic environment or local bonding topology.
-Future Work
+
+## Future Work
 
 Possible extensions include:
 
@@ -440,7 +480,7 @@ active-learning based candidate selection
 
 The goal is to progressively move from descriptor-based prediction toward more physically informed and trustworthy materials discovery workflows.
 
-Research Perspective
+## Research Perspective
 
 The central idea of this project is not simply to obtain a high R² score.
 
@@ -462,10 +502,9 @@ Can the model prioritize materials for further study?
 
 This makes the project a computational investigation into machine-learning-assisted quantum-materials discovery, rather than a standalone machine-learning classification exercise.
 
+## 09 — Final research results
 
-09 — Final research results
-
-notebooks/09_Final_Research_Results.ipynb
+`notebooks/09_Final_Research_Results.ipynb`
 
 Consolidates the final research evaluation of the composition-based and structure-aware models.
 
@@ -485,19 +524,19 @@ R² 0.7524
 
 The notebook also documents retrospective screening of known JARVIS materials around a target band gap. This is prioritization of known materials, not discovery of experimentally unknown materials.
 
-10 — Advanced model optimization
+## 10 — Advanced model optimization
 
-notebooks/10_Advanced_Model_Optimization.ipynb
+`notebooks/10_Advanced_Model_Optimization.ipynb`
 
 Benchmarks additional model families using the 35-descriptor structure-aware representation, including Random Forest, Extra Trees, HistGradientBoosting, and a two-stage Extra Trees approach.
 
 The notebook is used as a model-family optimization experiment. Its random train/test comparison should be interpreted separately from the stricter chemical-system GroupKFold evaluation.
 
-New-materials extension
+## New-materials extension
 
 The project now includes a composition-space exploration stage for generating hypothetical materials from known chemical elements:
 
-src/generate_hypothetical_candidates.py
+`src/generate_hypothetical_candidates.py`
 
 The workflow:
 
@@ -513,7 +552,7 @@ The workflow:
 10. Filter candidates by target-band-gap distance and uncertainty.
 11. Rank the remaining candidates and save them to:
 
-results/hypothetical_candidates.csv
+`results/hypothetical_candidates.csv`
 
 Example:
 
@@ -533,7 +572,7 @@ The generated candidates are hypotheses only. The current model does not establi
 
 The next research stage should therefore be structure generation, DFT relaxation/formation-energy validation, stability checks, and electronic-property validation before describing a candidate as a realistic material-discovery result.
 
-New-materials workflow
+### New-materials workflow
 
 Known JARVIS materials
         ↓
@@ -561,38 +600,25 @@ Candidates for further experimental consideration
 
 This is deliberately framed as ML-assisted candidate generation and prioritization rather than automatic discovery.
 
-Updated project structure
+### Updated project structure
 
-Quantum-materials/
-│
-├── notebooks/
-│   ├── 01_ml_quantum_materials.ipynb
-│   ├── 02_materials_aware_validation.ipynb
-│   ├── 03_hyperparameter_tuning.ipynb
-│   ├── 04_candidate_screening.ipynb
-│   ├── 05_Interpretation.ipynb
-│   ├── 06_Trustworthy_ML.ipynb
-│   ├── 07_Error_Analysis.ipynb
-│   ├── 08_Structural_Descriptors.ipynb
-│   ├── 09_Final_Research_Results.ipynb
-│   └── 10_Advanced_Model_Optimization.ipynb
-│
-├── src/
-│   ├── descriptors.py
-│   ├── preprocessing.py
-│   ├── models.py
-│   ├── evaluation.py
-│   └── generate_hypothetical_candidates.py
-│
-├── data/
-├── results/
-│   └── hypothetical_candidates.csv
-├── figures/
-├── app.py
-├── requirements.txt
-└── README.md
+The complete repository layout is documented in the Project Structure section above. The new-materials extension adds these entries on top of it:
 
-Structure generation for hypothetical candidates
+```
+src/generate_hypothetical_candidates.py   # composition-space candidate generator
+src/build_hypothetical_shortlist.py       # diversity-constrained shortlist builder
+src/generate_hypothetical_structures.py   # prototype-transfer structure generation
+src/validate_hypothetical_structures.py   # structural sanity validation
+src/prepare_dft_jobs.py                   # VASP-style DFT starting packages
+src/prepare_qe_jobs.py                    # Quantum ESPRESSO starting inputs
+
+results/hypothetical_candidates.csv        # generated (git-ignored)
+results/hypothetical_shortlist.csv         # generated (git-ignored)
+results/hypothetical_structures/           # generated POSCAR/CIF structures
+results/qe_jobs/                           # prepared Quantum ESPRESSO jobs
+```
+
+### Structure generation for hypothetical candidates
 
 The project now includes a prototype-transfer structure initialization stage:
 
@@ -623,8 +649,22 @@ results/hypothetical_structures/generation_summary.json
 
 The generated structures are prototype-transferred initial geometries. They are not relaxed structures and do not establish thermodynamic stability, dynamical stability, synthesizability, or experimental novelty. The next stage is structure relaxation followed by formation-energy/stability and electronic-property validation.
 
+## Structural validation and DFT preparation
 
-Author
+Generated structures are sanity-checked (composition match, cell validity, periodic minimum distances, lattice-scaling flags) with:
+
+```
+python src/validate_hypothetical_structures.py
+```
+
+This writes `results/hypothetical_structures/structure_validation.csv` and `results/hypothetical_structures/structure_validation_summary.json`. Validated structures can then be packaged for downstream DFT:
+
+- `python src/prepare_dft_jobs.py` — VASP-style starting packages under `results/dft_jobs/` (see `docs/DFT_PREPARATION.md`)
+- `python src/prepare_qe_jobs.py` — Quantum ESPRESSO inputs under `results/qe_jobs/` (requires pseudopotentials in `results/qe_pseudopotentials/`; see `docs/QE_SETUP_WSL2.md`)
+
+These stages prepare DFT inputs only; they do not run DFT or establish stability.
+
+## Author
 
 Ayush Kumar Prajapati
 B.Tech Engineering Physics
@@ -638,8 +678,7 @@ Computational Physics
 Quantum Many-Body Systems
 Machine Learning for Materials Science
 
-
-Final DFT Validation: K3CsTe2
+## Final DFT Validation: K3CsTe2
 
 A shortlisted hypothetical composition, K3CsTe2, was taken through a prototype-transfer structure-generation and non-SOC DFT validation stage.
 
@@ -650,7 +689,7 @@ Prototype source:
 
 The prototype-transferred structure was relaxed with Quantum ESPRESSO using a non-SOC PBE calculation. The final relaxed structure is stored at:
 
-results/qe_jobs/K3CsTe2/prototype_1/relaxed_structure.in
+`results/qe_jobs/K3CsTe2/prototype_1/relaxed_structure.in`
 
 Final relaxation quantities:
 
@@ -667,13 +706,13 @@ Fixed-geometry non-SOC electronic validation gives:
 
 The machine-readable result is available at:
 
-results/qe_jobs/K3CsTe2/prototype_1/non_soc_results.json
+`results/qe_jobs/K3CsTe2/prototype_1/non_soc_results.json`
 
 and the detailed result summary is available at:
 
-results/qe_jobs/K3CsTe2/prototype_1/non_soc_results.md
+`results/qe_jobs/K3CsTe2/prototype_1/non_soc_results.md`
 
-Scientific interpretation
+### Scientific interpretation
 
 The K3CsTe2 result is a computational validation of a prototype-transferred hypothetical structure. The 1.758455 eV value is a non-SOC PBE band gap and should not be interpreted as an experimentally established band gap.
 
@@ -681,7 +720,7 @@ The calculation does not by itself establish thermodynamic stability, dynamical 
 
 Spin-orbit coupling (SOC) validation is a separate calculation and is not included in the reported 1.758455 eV result. The SOC calculation is being treated separately because K and especially Te require fully relativistic pseudopotentials and the available CPU environment has limited memory for the noncollinear calculation.
 
-Final workflow
+### Final workflow
 
 ML band-gap prediction
         ↓

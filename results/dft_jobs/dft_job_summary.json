@@ -1,0 +1,10 @@
+{
+  "source_validation_file": "results/hypothetical_structures/structure_validation.csv",
+  "output_root": "results/dft_jobs",
+  "prepared_structures": 3,
+  "valid": 3,
+  "valid_with_warnings": 0,
+  "potcar_generated": false,
+  "interpretation": "DFT input preparation only. POSCARs are prototype-transferred initial structures. INCAR/KPOINTS are starting templates and require convergence/methodology checks.",
+  "manifest_file": "results/dft_jobs/dft_job_manifest.csv"
+}

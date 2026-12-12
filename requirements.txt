@@ -1,5 +1,5 @@
 # Streamlit application and research environment
-streamlit>=1.40
+streamlit>=1.55
 numpy>=1.26
 pandas>=2.0
 scipy>=1.11

@@ -170,8 +170,12 @@ def minimum_periodic_distance(frac: np.ndarray, lattice: np.ndarray) -> float:
 
 def validate_row(row: pd.Series) -> dict:
     formula = str(row["formula"])
-    poscar_path = ROOT / str(row["poscar"])
-    cif_path = ROOT / str(row["cif"])
+    # Manifests may contain Windows-style separators (results\...);
+    # normalize so paths resolve on every platform.
+    poscar_rel = str(row["poscar"]).replace("\\", "/")
+    cif_rel = str(row["cif"]).replace("\\", "/")
+    poscar_path = ROOT / poscar_rel
+    cif_path = ROOT / cif_rel
 
     result = {
         "formula": formula,
@@ -181,8 +185,8 @@ def validate_row(row: pd.Series) -> dict:
         "prototype_source_formula": str(row["prototype_source_formula"]),
         "prototype": str(row["prototype"]),
         "lattice_scale": float(row["lattice_scale"]),
-        "poscar": str(row["poscar"]),
-        "cif": str(row["cif"]),
+        "poscar": poscar_rel,
+        "cif": cif_rel,
         "status": "valid",
         "issues": "",
         "warnings": "",
@@ -335,8 +339,7 @@ def main() -> None:
     }
     SUMMARY_FILE.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    print("
-Structural validation complete.")
+    print("\nStructural validation complete.")
     print(f"Valid: {summary['valid']}")
     print(f"Valid with warnings: {summary['valid_with_warnings']}")
     print(f"Invalid: {summary['invalid']}")
